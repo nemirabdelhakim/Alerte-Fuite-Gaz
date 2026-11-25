@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alerte Gaz</string>
+    <string name="agency_subtitle">Sonelgaz · Sidi Ali (Mostaganem)</string>
+    <string name="emergency_call">Urgence 3303</string>
+</resources>

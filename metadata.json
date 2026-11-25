@@ -1,0 +1,6 @@
+{
+  "name": "GazAlerte Dispatch",
+  "description": "Système double d'alerte fuite de gaz : application mobile Android pour abonnés (scan QR facture, GPS, envoi SMS direct au 0661970668) et console d'administration Windows 7 32-bit.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AlerteGaz" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/sonelgaz_blue</item>
+        <item name="colorPrimaryDark">@color/navy_primary</item>
+        <item name="colorAccent">@color/emergency_red</item>
+        <item name="android:statusBarColor">@color/navy_primary</item>
+        <item name="android:windowBackground">@color/bg_page</item>
+    </style>
+</resources>
