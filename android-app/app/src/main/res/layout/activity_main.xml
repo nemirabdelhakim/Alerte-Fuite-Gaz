@@ -1,301 +1,1106 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_page"
-    android:orientation="vertical">
+    android:fillViewport="true">
 
-    <!-- Barre supérieure fixe -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/navy_primary"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="12dp">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <ImageView
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/app_logo" />
-
+        <!-- En-tête identique au preview : Alerte Gaz / Sonelgaz · Sidi Ali -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="4dp"
+            android:paddingBottom="16dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="10dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/app_logo" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Alerte Gaz · تبليغ تسرب الغاز"
-                android:textColor="@color/white"
-                android:textSize="16sp"
+                android:layout_weight="1"
+                android:text="Alerte Gaz"
+                android:textColor="@color/sonelgaz_blue"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/agency_subtitle"
-                android:textColor="#BFD3E8"
-                android:textSize="12sp" />
+                android:text="Sonelgaz · Sidi Ali"
+                android:textColor="@color/text_muted"
+                android:textSize="17sp" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnCall3303"
-            style="@style/Widget.Material3.Button"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:backgroundTint="@color/emergency_red"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="@string/emergency_call"
-            android:textColor="@color/white"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:cornerRadius="8dp" />
-    </LinearLayout>
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true">
-
+        <!-- ÉTAPE 0 : ACCUEIL -->
         <LinearLayout
+            android:id="@+id/step0"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:visibility="visible">
 
-            <!-- Étape 1 : Facture / Référence 15 chiffres -->
-            <com.google.android.material.card.MaterialCardView
+            <!-- Carte Appel 3303 -->
+            <LinearLayout
+                android:id="@+id/btnCall3303S0"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/border_slate"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card_emergency"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    android:text="En danger ? Appelez le"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="20sp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1. Référence Facture (15 chiffres) · مرجع الفاتورة"
-                        android:textColor="@color/navy_primary"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.06"
+                    android:text="3303"
+                    android:textColor="@color/emergency_red"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Scannez le code Data Matrix / QR sur votre facture Sonelgaz."
-                        android:textColor="@color/text_muted"
-                        android:textSize="13sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="اتصل بالرقم 3303"
+                    android:textColor="@color/text_muted"
+                    android:textSize="20sp" />
+            </LinearLayout>
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnScanQr"
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:layout_marginTop="12dp"
-                        android:backgroundTint="@color/sonelgaz_blue"
-                        android:text="Scanner la facture · مسح الفاتورة"
-                        android:textColor="@color/white"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        app:cornerRadius="10dp" />
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:hint="Référence à 15 chiffres (ex : 279011350015199)">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etInvoiceRef"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="monospace"
-                            android:inputType="number"
-                            android:maxLength="20"
-                            android:textColor="@color/navy_primary"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-                    </com.google.android.material.textfield.TextInputLayout>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Étape 2 : GPS strict commune de Sidi Ali -->
-            <com.google.android.material.card.MaterialCardView
+            <!-- Gros bouton rouge principal -->
+            <LinearLayout
+                android:id="@+id/btnStartAlert"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/border_slate"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_btn_red"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="210dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="18dp">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    android:gravity="center"
+                    android:text="Signaler une fuite de gaz"
+                    android:textColor="@color/white"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="2. Localisation GPS (Sidi Ali) · تحديد الموقع"
-                        android:textColor="@color/navy_primary"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="الإبلاغ عن تسرب الغاز"
+                    android:textColor="@color/emergency_red_sub"
+                    android:textSize="24sp" />
+            </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvGpsStatus"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="@color/bg_page"
-                        android:padding="12dp"
-                        android:text="GPS obligatoire : service limité à la commune de Sidi Ali (Wilaya de Mostaganem)."
-                        android:textColor="@color/navy_primary"
-                        android:textSize="13sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnGps"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:layout_marginTop="10dp"
-                        android:text="Activer / Vérifier ma position GPS"
-                        android:textColor="@color/sonelgaz_blue"
-                        android:textStyle="bold"
-                        app:cornerRadius="10dp"
-                        app:strokeColor="@color/sonelgaz_blue" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Étape 3 : Motif d'alerte -->
-            <com.google.android.material.card.MaterialCardView
+            <!-- Référence gardée en mémoire -->
+            <TextView
+                android:id="@+id/tvSavedRefS0"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/border_slate"
-                app:strokeWidth="1dp">
+                android:text="Référence enregistrée :"
+                android:textColor="@color/text_muted"
+                android:textSize="18sp"
+                android:visibility="gone" />
+        </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="3. Motif d'alerte · سبب التنبيه"
-                        android:textColor="@color/navy_primary"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <RadioGroup
-                        android:id="@+id/rgMotifs"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp">
-
-                        <RadioButton
-                            android:id="@+id/rbOdeur"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:checked="true"
-                            android:paddingVertical="6dp"
-                            android:text="Odeur de gaz (رائحة الغاز)"
-                            android:textColor="@color/navy_primary"
-                            android:textSize="14sp" />
-
-                        <RadioButton
-                            android:id="@+id/rbCompteur"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:paddingVertical="6dp"
-                            android:text="Compteur endommagé (عداد تالف)"
-                            android:textColor="@color/navy_primary"
-                            android:textSize="14sp" />
-
-                        <RadioButton
-                            android:id="@+id/rbCoffret"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:paddingVertical="6dp"
-                            android:text="Fuite / Coffret ouvert (تسرب / صندوق مفتوح)"
-                            android:textColor="@color/navy_primary"
-                            android:textSize="14sp" />
-
-                        <RadioButton
-                            android:id="@+id/rbFlamme"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:paddingVertical="6dp"
-                            android:text="Urgence / Flamme (طوارئ / لهب)"
-                            android:textColor="@color/emergency_red"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-                    </RadioGroup>
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:hint="Précision facultative (étage, quartier...)">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etNotes"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:inputType="text"
-                            android:maxLength="140" />
-                    </com.google.android.material.textfield.TextInputLayout>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Étape 4 : Envoi SMS -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSendAlert"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:backgroundTint="@color/emergency_red"
-                android:text="Envoyer l'alerte SMS · إرسال التنبيه"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:cornerRadius="12dp" />
+        <!-- ÉTAPE 1 : SCAN FACTURE -->
+        <LinearLayout
+            android:id="@+id/step1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
 
             <TextView
-                android:id="@+id/tvFooterStatus"
+                android:id="@+id/btnBackS1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingVertical="8dp"
+                android:text="← Retour"
+                android:textColor="@color/sonelgaz_blue"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center"
-                android:text="En cas de danger immédiat, sortez et appelez le 3303."
+                android:layout_marginTop="4dp"
+                android:text="1. Scannez le code de votre facture"
+                android:textColor="@color/navy_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="end"
+                android:text="امسح الرمز الموجود على الفاتورة"
                 android:textColor="@color/text_muted"
-                android:textSize="12sp" />
+                android:textSize="20sp" />
+
+            <!-- Bouton Ouvrir la caméra -->
+            <LinearLayout
+                android:id="@+id/btnOpenCam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_btn_blue"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="76dp"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvScanCamTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ouvrir la caméra"
+                    android:textColor="@color/white"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="افتح الكاميرا"
+                    android:textColor="@color/sonelgaz_blue_sub"
+                    android:textSize="19sp" />
+            </LinearLayout>
+
+            <!-- Bouton Importer photo -->
+            <LinearLayout
+                android:id="@+id/btnImportPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_btn_outline"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="58dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Importer une photo de la facture"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Erreur scan éventuelle -->
+            <TextView
+                android:id="@+id/tvScanError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_card_red"
+                android:padding="14dp"
+                android:textColor="@color/emergency_red"
+                android:textSize="17sp"
+                android:visibility="gone" />
+
+            <!-- Boîte Référence lue (conservée en mémoire) -->
+            <LinearLayout
+                android:id="@+id/boxRefRead"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Référence lue :"
+                    android:textColor="@color/text_muted"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tvRefValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Bouton Continuer (vert) -->
+            <LinearLayout
+                android:id="@+id/btnRefNext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_btn_green"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="76dp"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Continuer"
+                    android:textColor="@color/white"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="متابعة"
+                    android:textColor="@color/success_green_sub"
+                    android:textSize="19sp" />
+            </LinearLayout>
+
+            <!-- Saisie manuelle -->
+            <LinearLayout
+                android:id="@+id/btnToggleManual"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_btn_outline"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="64dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Je n'arrive pas à scanner : saisir la référence"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="إدخال المرجع يدويا"
+                    android:textColor="@color/text_muted"
+                    android:textSize="17sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/boxManual"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/etManualRef"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_btn_outline"
+                    android:fontFamily="monospace"
+                    android:hint="Ex : 279011350015199"
+                    android:inputType="number"
+                    android:maxLength="24"
+                    android:padding="14dp"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="21sp" />
+
+                <LinearLayout
+                    android:id="@+id/btnManualConfirm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_btn_green"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="76dp"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Valider"
+                        android:textColor="@color/white"
+                        android:textSize="23sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="تأكيد"
+                        android:textColor="@color/success_green_sub"
+                        android:textSize="19sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Indicateur 1/3 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingTop="8dp">
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="@drawable/dot_blue" />
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="@drawable/dot_slate" />
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="@drawable/dot_slate" />
+            </LinearLayout>
         </LinearLayout>
-    </ScrollView>
-</LinearLayout>
+
+        <!-- ÉTAPE 2 : POSITION GPS SIDI ALI -->
+        <LinearLayout
+            android:id="@+id/step2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnBackS2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingVertical="8dp"
+                android:text="← Retour"
+                android:textColor="@color/sonelgaz_blue"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="2. Votre position"
+                android:textColor="@color/navy_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="end"
+                android:text="موقعك (بلدية سيدي علي)"
+                android:textColor="@color/text_muted"
+                android:textSize="20sp" />
+
+            <!-- Boîte Statut GPS -->
+            <LinearLayout
+                android:id="@+id/boxGpsStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card_white"
+                android:gravity="top"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <View
+                    android:id="@+id/dotGps"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/dot_slate" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvGpsText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Vérification de votre position dans la commune de Sidi Ali…"
+                        android:textColor="@color/navy_primary"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvGpsArSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="end"
+                        android:textColor="@color/emergency_red"
+                        android:textSize="18sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Bouton Activer ma position -->
+            <LinearLayout
+                android:id="@+id/btnGpsRetry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_btn_blue"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="76dp"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Activer ma position"
+                    android:textColor="@color/white"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="تفعيل الموقع"
+                    android:textColor="@color/sonelgaz_blue_sub"
+                    android:textSize="19sp" />
+            </LinearLayout>
+
+            <!-- Bouton Continuer GPS validé -->
+            <LinearLayout
+                android:id="@+id/btnGpsNext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_btn_green"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="76dp"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Continuer"
+                    android:textColor="@color/white"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="متابعة"
+                    android:textColor="@color/success_green_sub"
+                    android:textSize="19sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="Service limité à la commune de Sidi Ali (Wilaya de Mostaganem). Activez le GPS dans les réglages du téléphone puis touchez « Activer ma position »."
+                android:textColor="@color/text_muted"
+                android:textSize="17sp" />
+
+            <!-- Indicateur 2/3 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingTop="8dp">
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="@drawable/dot_slate" />
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="@drawable/dot_blue" />
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="@drawable/dot_slate" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ÉTAPE 3 : MOTIF -->
+        <LinearLayout
+            android:id="@+id/step3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnBackS3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingVertical="8dp"
+                android:text="← Retour"
+                android:textColor="@color/sonelgaz_blue"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="3. Quel est le problème ?"
+                android:textColor="@color/navy_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="end"
+                android:text="ما هي المشكلة؟"
+                android:textColor="@color/text_muted"
+                android:textSize="20sp" />
+
+            <!-- Motif 1 -->
+            <LinearLayout
+                android:id="@+id/btnMotif1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_btn_motif"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="76dp"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Odeur de gaz"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="رائحة الغاز"
+                    android:textColor="@color/text_muted"
+                    android:textSize="19sp" />
+            </LinearLayout>
+
+            <!-- Motif 2 -->
+            <LinearLayout
+                android:id="@+id/btnMotif2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_btn_motif"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="76dp"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Compteur endommagé"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="عداد تالف"
+                    android:textColor="@color/text_muted"
+                    android:textSize="19sp" />
+            </LinearLayout>
+
+            <!-- Motif 3 -->
+            <LinearLayout
+                android:id="@+id/btnMotif3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_btn_motif"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="76dp"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Fuite avant compteur / Coffret ouvert"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="تسرب قبل العداد / صندوق مفتوح"
+                    android:textColor="@color/text_muted"
+                    android:textSize="19sp" />
+            </LinearLayout>
+
+            <!-- Motif 4 -->
+            <LinearLayout
+                android:id="@+id/btnMotif4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_btn_motif"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="76dp"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Urgence / Flamme ou étincelle"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="طوارئ / لهب أو شرارة"
+                    android:textColor="@color/text_muted"
+                    android:textSize="19sp" />
+            </LinearLayout>
+
+            <!-- Indicateur 3/3 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingTop="8dp">
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="@drawable/dot_slate" />
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="@drawable/dot_slate" />
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="@drawable/dot_blue" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ÉTAPE 4 : RÉCAPITULATIF & ENVOI -->
+        <LinearLayout
+            android:id="@+id/step4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnBackS4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingVertical="8dp"
+                android:text="← Retour"
+                android:textColor="@color/sonelgaz_blue"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Prêt à envoyer"
+                android:textColor="@color/navy_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="end"
+                android:text="جاهز للإرسال"
+                android:textColor="@color/text_muted"
+                android:textSize="20sp" />
+
+            <!-- Boîte récapitulative -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvRecapMotif"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRecapRef"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_muted"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tvRecapPos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Position : envoyée"
+                    android:textColor="@color/text_muted"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Votre n° de téléphone (inclus automatiquement) · رقم هاتفك"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etSenderPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_btn_outline"
+                    android:fontFamily="monospace"
+                    android:hint="Ex : 05XXXXXXXX"
+                    android:inputType="phone"
+                    android:maxLength="20"
+                    android:padding="12dp"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Alerte transmise aux services d'astreinte par SMS"
+                    android:textColor="@color/sonelgaz_blue"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Gros bouton Envoyer -->
+            <LinearLayout
+                android:id="@+id/btnSendAlert"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_btn_red"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="150dp"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Envoyer l'alerte"
+                    android:textColor="@color/white"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="أرسل التنبيه"
+                    android:textColor="@color/emergency_red_sub"
+                    android:textSize="23sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:text="L'alerte SMS est envoyée automatiquement avec votre référence facture, votre numéro et votre position GPS."
+                android:textColor="@color/text_muted"
+                android:textSize="17sp" />
+
+            <!-- Bandeau appel 3303 -->
+            <LinearLayout
+                android:id="@+id/btnCall3303S4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_emergency"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="En cas de danger, appelez aussi le "
+                    android:textColor="@color/navy_primary"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="3303"
+                    android:textColor="@color/emergency_red"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ÉTAPE 5 : CONFIRMATION -->
+        <LinearLayout
+            android:id="@+id/step5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="✓"
+                android:textColor="@color/success_green"
+                android:textSize="54sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Si le SMS est parti, l'alerte est envoyée"
+                android:textColor="@color/navy_primary"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="14dp"
+                android:gravity="center"
+                android:text="إذا تم إرسال الرسالة فقد وصل التنبيه"
+                android:textColor="@color/text_muted"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="Sans réseau, le SMS part dès que le téléphone capte. En attendant : ouvrez les fenêtres, n'allumez rien, n'actionnez aucun interrupteur et quittez les lieux."
+                android:textColor="@color/navy_primary"
+                android:textSize="18sp" />
+
+            <!-- Boutons Rouvrir SMS / Copier -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/btnReopenSms"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_blue"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="Rouvrir SMS"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnCopySms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_btn_outline"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingHorizontal="18dp"
+                    android:text="Copier"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Carte Appel 3303 -->
+            <LinearLayout
+                android:id="@+id/btnCall3303S5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card_emergency"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Appeler le"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.06"
+                    android:text="3303"
+                    android:textColor="@color/emergency_red"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Bouton Nouvelle alerte (garde la référence en mémoire) -->
+            <LinearLayout
+                android:id="@+id/btnNewAlert"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_btn_outline"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="66dp"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nouvelle alerte"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="تنبيه جديد"
+                    android:textColor="@color/text_muted"
+                    android:textSize="18sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

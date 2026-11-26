@@ -142,14 +142,21 @@ export function buildSmsAlertBody(params: {
   motifLabel: string;
   latitude: number | null;
   longitude: number | null;
+  senderPhone?: string;
   date?: Date;
 }): string {
   const lines = [
     'ALERTE FUITE GAZ',
     `Ref: ${params.invoiceRef || '—'}`,
     `Motif: ${params.motifLabel}`,
-    `Date: ${formatAlertDate(params.date ?? new Date())}`,
   ];
+
+  const cleanPhone = params.senderPhone?.trim();
+  if (cleanPhone) {
+    lines.push(`Tel: ${cleanPhone}`);
+  }
+
+  lines.push(`Date: ${formatAlertDate(params.date ?? new Date())}`);
 
   if (params.latitude !== null && params.longitude !== null) {
     lines.push(`Position: https://maps.google.com/?q=${params.latitude.toFixed(6)},${params.longitude.toFixed(6)}`);

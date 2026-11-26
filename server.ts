@@ -288,15 +288,18 @@ class AlerteGazWin7Admin:
                 return
             ref_m = re.search(r"Ref(?:\\s*Facture)?\\s*:\\s*(.+)", raw, re.I)
             motif_m = re.search(r"Motif\\s*:\\s*(.+)", raw, re.I)
+            tel_m = re.search(r"Tel(?:\\s*Abonne)?\\s*:\\s*([+\\d\\s]+)", raw, re.I)
             coord_m = re.search(r"(-?\\d{1,3}\\.\\d+)\\s*,\\s*(-?\\d{1,3}\\.\\d+)", raw)
 
             inv_ref = ref_m.group(1).strip() if ref_m else "SMS-RECU"
             motif = motif_m.group(1).strip() if motif_m else "Odeur de gaz"
+            sub_phone = tel_m.group(1).strip() if tel_m else ""
             lat = float(coord_m.group(1)) if coord_m else None
             lon = float(coord_m.group(2)) if coord_m else None
 
             payload = json.dumps({
                 "invoiceRef": inv_ref,
+                "subscriberPhone": sub_phone,
                 "motifLabel": motif,
                 "severity": "critique",
                 "latitude": lat,
@@ -562,9 +565,11 @@ function generateWin7Hta(serverUrl: string): string {
     if (!raw || raw.replace(/\\s+/g, "") === "") return;
     var refM = raw.match(/Ref(?:\\s*Facture)?\\s*:\\s*([^\\r\\n]+)/i);
     var motifM = raw.match(/Motif\\s*:\\s*([^\\r\\n]+)/i);
+    var telM = raw.match(/Tel(?:\\s*Abonne)?\\s*:\\s*([^\\r\\n]+)/i);
     var coordM = raw.match(/(-?\\d{1,3}\\.\\d+)\\s*,\\s*(-?\\d{1,3}\\.\\d+)/);
     var refVal = refM ? refM[1].replace(/^\\s+|\\s+$/g, "") : "SMS-RECU";
     var motifVal = motifM ? motifM[1].replace(/^\\s+|\\s+$/g, "") : "Odeur de gaz";
+    var telVal = telM ? telM[1].replace(/^\\s+|\\s+$/g, "") : "";
     var latVal = coordM ? parseFloat(coordM[1]) : null;
     var lonVal = coordM ? parseFloat(coordM[2]) : null;
 
@@ -583,7 +588,7 @@ function generateWin7Hta(serverUrl: string): string {
         }
       }
     };
-    var body = '{"invoiceRef":"' + refVal.replace(/"/g, "") + '","motifLabel":"' + motifVal.replace(/"/g, "") + '","severity":"critique","latitude":' + (latVal !== null ? latVal : 'null') + ',"longitude":' + (lonVal !== null ? lonVal : 'null') + ',"source":"win7-hta-sms"}';
+    var body = '{"invoiceRef":"' + refVal.replace(/"/g, "") + '","subscriberPhone":"' + telVal.replace(/"/g, "") + '","motifLabel":"' + motifVal.replace(/"/g, "") + '","severity":"critique","latitude":' + (latVal !== null ? latVal : 'null') + ',"longitude":' + (lonVal !== null ? lonVal : 'null') + ',"source":"win7-hta-sms"}';
     xhr.send(body);
   }
 
@@ -1148,8 +1153,20 @@ if errorlevel 1 (
         '$("gpsDot").className="dot ko"; $("gpsTxt").textContent="GPS obligatoire : activez la localisation à Sidi Ali puis réessayez."; $("gpsNext").hidden=true; $("gpsBtn").hidden=false;'
       )
       .replace(
+        '<p class="note" id="rPos"></p>',
+        '<p class="note" id="rPos"></p><div style="margin-top:10px"><label for="telInput" style="display:block;font-size:16px;font-weight:600;margin-bottom:4px">Votre n° de téléphone (inclus dans le SMS) :</label><input id="telInput" type="tel" inputmode="tel" placeholder="Ex : 05XXXXXXXX" style="width:100%;padding:10px;border:2px solid #C9D6E3;border-radius:10px;font-size:18px" /></div>'
+      )
+      .replace(
+        'var st = {ref:"", motif:"", lat:null, lon:null, acc:null, stream:null, raf:0};',
+        'var st = {ref:"", tel:"", motif:"", lat:null, lon:null, acc:null, stream:null, raf:0}; try{ var stTel=localStorage.getItem("sender_phone"); if(stTel) st.tel=stTel; }catch(e){} if($("telInput")){ $("telInput").value=st.tel||""; $("telInput").oninput=function(){ st.tel=$("telInput").value.trim(); try{localStorage.setItem("sender_phone",st.tel)}catch(e){} }; }'
+      )
+      .replace(
+        '"Date: "+now();',
+        '(st.tel ? "Tel: "+st.tel+"\\n" : "")+"Date: "+now();'
+      )
+      .replace(
         '$("send").onclick=function(){',
-        '$("send").onclick=function(){ if(st.lat===null||st.lon===null||!inSidiAli(st.lat,st.lon)){ alert("Position GPS hors commune de Sidi Ali (Mostaganem)."); show("s2"); return; }'
+        '$("send").onclick=function(){ if($("telInput")){ st.tel=$("telInput").value.trim(); try{if(st.tel)localStorage.setItem("sender_phone",st.tel)}catch(e){} } if(st.lat===null||st.lon===null||!inSidiAli(st.lat,st.lon)){ alert("Position GPS hors commune de Sidi Ali (Mostaganem)."); show("s2"); return; }'
       );
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="Alerte_Gaz_Abonne.html"');

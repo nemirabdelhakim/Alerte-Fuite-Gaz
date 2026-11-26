@@ -2,8 +2,14 @@
 <resources>
     <color name="navy_primary">#0F2A43</color>
     <color name="sonelgaz_blue">#005CA9</color>
+    <color name="sonelgaz_blue_dark">#003F78</color>
+    <color name="sonelgaz_blue_sub">#D6E8F7</color>
     <color name="emergency_red">#C8102E</color>
+    <color name="emergency_red_dark">#8F0B20</color>
+    <color name="emergency_red_sub">#FFE3E7</color>
     <color name="success_green">#1B7F4B</color>
+    <color name="success_green_dark">#0F5A34</color>
+    <color name="success_green_sub">#D8F3E4</color>
     <color name="bg_page">#F3F6FA</color>
     <color name="border_slate">#C9D6E3</color>
     <color name="text_muted">#4A6178</color>

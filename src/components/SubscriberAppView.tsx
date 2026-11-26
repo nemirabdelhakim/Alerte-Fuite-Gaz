@@ -25,11 +25,13 @@ type StepId = 's0' | 's1' | 's2' | 's3' | 's4' | 's5';
 type GpsState = 'searching' | 'ok' | 'out_of_zone' | 'ko';
 
 const SAVED_REF_KEY = 'ref';
+const SAVED_PHONE_KEY = 'sender_phone';
 
 export function SubscriberAppView({ onAlertSubmitted }: SubscriberAppViewProps) {
   const [step, setStep] = useState<StepId>('s0');
   const [savedRef, setSavedRef] = useState<string>('');
   const [invoiceRef, setInvoiceRef] = useState<string>('');
+  const [senderPhone, setSenderPhone] = useState<string>('');
   const [parsedMeta, setParsedMeta] = useState<ParsedInvoiceQR | null>(null);
   const [manualOpen, setManualOpen] = useState(false);
   const [manualInput, setManualInput] = useState('');
@@ -65,6 +67,10 @@ export function SubscriberAppView({ onAlertSubmitted }: SubscriberAppViewProps) 
         setSavedRef(stored);
         setInvoiceRef(stored);
       }
+      const storedPhone = window.localStorage.getItem(SAVED_PHONE_KEY);
+      if (storedPhone) {
+        setSenderPhone(storedPhone);
+      }
     } catch {
       // Ignore storage access failures
     }
@@ -98,6 +104,14 @@ export function SubscriberAppView({ onAlertSubmitted }: SubscriberAppViewProps) 
     setInvoiceRef(refOnly);
     setParsedMeta(parsed);
     setSavedRef(refOnly);
+    if (parsed.subscriberPhone) {
+      setSenderPhone(parsed.subscriberPhone);
+      try {
+        window.localStorage.setItem(SAVED_PHONE_KEY, parsed.subscriberPhone);
+      } catch {
+        // Ignore
+      }
+    }
     setScanError(null);
     setManualOpen(false);
     stopCamera();
@@ -383,11 +397,21 @@ export function SubscriberAppView({ onAlertSubmitted }: SubscriberAppViewProps) 
       return;
     }
 
+    const activeSenderPhone = senderPhone.trim() || parsedMeta?.subscriberPhone?.trim() || '';
+    if (activeSenderPhone) {
+      try {
+        window.localStorage.setItem(SAVED_PHONE_KEY, activeSenderPhone);
+      } catch {
+        // Ignore
+      }
+    }
+
     const smsBody = buildSmsAlertBody({
       invoiceRef: invoiceRef || savedRef || '—',
       motifLabel: selectedMotif.smsValue,
       latitude,
       longitude,
+      senderPhone: activeSenderPhone,
     });
     const smsUri = buildSmsUri(smsBody, ADMIN_PHONE);
 
@@ -403,7 +427,7 @@ export function SubscriberAppView({ onAlertSubmitted }: SubscriberAppViewProps) 
       body: JSON.stringify({
         invoiceRef: invoiceRef || savedRef || 'SANS-REF',
         subscriberName: parsedMeta?.subscriberName ?? '',
-        subscriberPhone: parsedMeta?.subscriberPhone ?? '',
+        subscriberPhone: activeSenderPhone,
         meterId: parsedMeta?.meterId ?? '',
         address: parsedMeta?.address ?? '',
         motifId: selectedMotif.id,
@@ -806,7 +830,30 @@ export function SubscriberAppView({ onAlertSubmitted }: SubscriberAppViewProps) 
               <p className="mt-0.5 text-[19px] text-[#4A6178]">
                 {latitude !== null ? 'Position : envoyée' : 'Position : non disponible'}
               </p>
-              <p className="mt-0.5 text-[17px] font-semibold text-[#005CA9]">
+              <div className="mt-2.5">
+                <label htmlFor="sender-phone-input" className="block text-[16px] font-semibold text-[#0F2A43]">
+                  Votre n° de téléphone (inclus automatiquement) · رقم هاتفك
+                </label>
+                <input
+                  id="sender-phone-input"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={senderPhone}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setSenderPhone(val);
+                    try {
+                      window.localStorage.setItem(SAVED_PHONE_KEY, val);
+                    } catch {
+                      // Ignore
+                    }
+                  }}
+                  placeholder="Ex : 05XXXXXXXX"
+                  className="mt-1 w-full rounded-[12px] border-2 border-[#C9D6E3] bg-[#F3F6FA] px-3 py-2 font-mono text-[19px] text-[#0F2A43] focus:border-[#005CA9] focus:outline-none"
+                />
+              </div>
+              <p className="mt-2 text-[17px] font-semibold text-[#005CA9]">
                 Alerte transmise aux services d&apos;astreinte par SMS
               </p>
             </div>
